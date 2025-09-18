@@ -1,0 +1,441 @@
+@use "../variables";
+/* Start:: ribbons */
+.ribbon {
+  @apply w-20 h-20 overflow-hidden absolute before:absolute before:z-[-1] before:block after:absolute after:z-[-1] after:block;
+  span {
+    @apply absolute block w-[120px] z-[2] shadow-[0_5px_10px_rgba(0,0,0,0.1)] text-white uppercase text-center px-0 py-[3px] text-[12px] font-luto text-shadow-md;
+  }
+  &.ribbon-primary{
+    @apply before:border-black/60 dark:before:border-white/60 before:border-[3px] before:border-solid after:border-black/60 dark:after:border-white/60 after:border-[3px] after:border-solid;
+    span {
+      @apply bg-primary;
+    }
+  }
+  &.ribbon-secondary{
+    @apply before:border-black/60 dark:before:border-white/60 before:border-[3px] before:border-solid after:border-black/60 dark:after:border-white/60 after:border-[3px] after:border-solid;
+    span {
+      @apply bg-secondary;
+    }
+  }
+  &.ribbon-warning{
+    @apply before:border-black/60 dark:before:border-white/60 before:border-[3px] before:border-solid after:border-black/60 dark:after:border-white/60 after:border-[3px] after:border-solid;
+    span {
+      @apply bg-warning;
+    }
+  }
+  &.ribbon-info{
+    @apply before:border-black/60 dark:before:border-white/60 before:border-[3px] before:border-solid after:border-black/60 dark:after:border-white/60 after:border-[3px] after:border-solid;
+    span {
+      @apply bg-info;
+    }
+  }
+  &.ribbon-success{
+    @apply before:border-black/60 dark:before:border-white/60 before:border-[3px] before:border-solid after:border-black/60 dark:after:border-white/60 after:border-[3px] after:border-solid;
+    span {
+      @apply bg-success;
+    }
+  }
+  &.ribbon-danger{
+    @apply before:border-black/60 dark:before:border-white/60 before:border-[3px] before:border-solid after:border-black/60 dark:after:border-white/60 after:border-[3px] after:border-solid;
+    span {
+      @apply bg-danger;
+    }
+  }
+  &.ribbon-orange{
+    @apply before:border-black/60 dark:before:border-white/60 before:border-[3px] before:border-solid after:border-black/60 dark:after:border-white/60 after:border-[3px] after:border-solid;
+    span {
+      @apply bg-orangemain;
+    }
+  }
+}
+
+/* top left */
+.ribbon-top-left {
+  @apply top-[-7px] start-[-7px] before:z-[1] before:end-0 before:top-0 after:z-[1] after:start-0 after:bottom-0 before:border-l-transparent before:border-t-transparent after:border-l-transparent after:border-t-transparent;
+  span {
+    @apply -rotate-45 -end-3 top-5;
+  }
+}
+
+[dir="rtl"]{
+  .ribbon-top-left{
+     span {
+       @apply rotate-45;
+     }
+  }
+} 
+
+/* top left */
+
+/* top right */
+.ribbon-top-right {
+  @apply top-[-7px] end-[-7px] before:z-[1] before:start-0 before:top-0 after:z-[1] after:end-0 after:bottom-0 before:border-r-transparent before:border-t-transparent after:border-r-transparent after:border-t-transparent;
+  span {
+    @apply rotate-45 -start-3 top-5;
+  }
+}
+
+[dir="rtl"]{
+  .ribbon-top-right{
+     span {
+       @apply rotate-[315deg];
+     }
+  }
+} 
+
+/* top right */
+
+/* bottom right */
+.ribbon-bottom-right {
+  @apply bottom-[-7px] end-[-7px] before:z-[1] before:start-0 before:bottom-0 after:z-[1] after:end-0 after:top-0 
+  before:border-r-transparent before:border-b-transparent after:border-r-transparent after:border-b-transparent;
+  span {
+    @apply rotate-[-225deg] -start-3 bottom-5;
+  }
+}
+
+[dir="rtl"]{
+   .ribbon-bottom-right span {
+  @apply rotate-[225deg];
+}
+}
+/* bottom right */
+
+/* bottom left */
+.ribbon-bottom-left {
+  @apply bottom-[-7px] start-[-7px] before:z-[1] before:end-0 before:bottom-0 after:z-[1] after:start-0 after:top-0
+  before:border-l-transparent before:border-b-transparent after:border-l-transparent after:border-b-transparent;
+  span {
+    @apply rotate-[225deg] -end-3 bottom-5;
+  }
+}
+
+[dir="rtl"]{
+   .ribbon-bottom-left span {
+      @apply rotate-[-225deg];
+    }
+}
+/* bottom left */
+
+/* ribbon 2 */
+.ribbon-2 {
+  @apply inline-block text-white absolute after:content-[""] after:w-0 after:h-0 after:absolute before:h-0 before:w-0 before:absolute before:content-[""];
+ 
+  &.ribbon-primary {
+    @apply bg-[linear-gradient(to_bottom_right,_rgb(var(--primary)),_rgb(var(--secondary)))] before:border-t-black/80 dark:before:border-t-white/80 before:border-t-[10px] before:border-solid;
+  }
+  &.ribbon-secondary {
+    @apply bg-[linear-gradient(to_bottom_right,_rgb(var(--secondary)),_#970312)] before:border-t-black/80 dark:before:border-t-white/80 before:border-t-[10px] before:border-solid;
+  }
+  &.ribbon-success {
+    @apply bg-[linear-gradient(to_bottom_right,_rgb(var(--success)),_#035643)] before:border-t-black/80 dark:before:border-t-white/80 before:border-t-[10px] before:border-solid;
+  }
+  &.ribbon-info {
+    @apply bg-[linear-gradient(to_bottom_right,_rgb(var(--info)),_#00428d)] before:border-t-black/80 dark:before:border-t-white/80 before:border-t-[10px] before:border-solid;
+  }
+  &.ribbon-warning {
+    @apply bg-[linear-gradient(to_bottom_right,_rgb(var(--warning)),_#4b5002)] before:border-t-black/80 dark:before:border-t-white/80 before:border-t-[10px] before:border-solid;
+  }
+  &.ribbon-danger {
+    @apply bg-[linear-gradient(to_bottom_right,_rgb(var(--danger)),_#DE4980)] before:border-t-black/80 dark:before:border-t-white/80 before:border-t-[10px] before:border-solid;
+  }
+  &.ribbon-left {
+    @apply ps-5 pe-10 py-[5px] -start-2.5 top-2.5 after:border-r-white dark:after:border-r-bodybg after:border-r-[12px] after:border-t-[14px] after:border-b-[16px] after:border-y-transparent after:border-solid after:end-0 after:top-0 before:border-l-[10px] before:border-l-transparent before:border-solid before:start-0 before:-bottom-2.5;
+  }
+  &.ribbon-right {
+    @apply ps-10 pe-5 py-[5px] -end-2.5 top-2.5 after:border-l-white dark:after:border-l-bodybg after:border-l-[12px] after:border-t-[14px] after:border-b-[16px] after:border-y-transparent after:border-solid after:start-0 after:top-0 before:border-r-[10px] before:border-r-transparent before:border-solid before:end-0 before:-bottom-2.5;
+  }
+}
+
+[dir="rtl"]{
+  .ribbon-2{
+    &.ribbon-left {
+      @apply ps-5 pe-10 py-[5px] -start-2.5 top-2.5 after:border-l-white after:border-r-transparent dark:after:border-l-bodybg after:border-l-[12px] after:border-t-[14px] after:border-b-[16px] after:border-y-transparent after:border-solid after:end-0 after:top-0 before:border-r-[10px] before:border-r-transparent before:border-solid before:start-0 before:-bottom-2.5 #{!important};
+    }
+    &.ribbon-right {
+      @apply ps-10 pe-5 py-[5px] -end-2.5 top-2.5 after:border-r-white after:border-l-transparent dark:after:border-r-bodybg after:border-r-[12px] after:border-t-[14px] after:border-b-[16px] after:border-y-transparent after:border-solid after:start-0 after:top-0 before:border-l-[10px] before:border-l-transparent before:border-solid before:end-0 before:-bottom-2.5 #{!important};
+    }
+  }
+
+}
+/* ribbon 2 */
+
+/* ribbon 3 */
+[dir="rtl"]{
+ .ribbon-3.top-left span {
+  @apply after:rounded-[50px_0_0_0];
+}
+}
+[dir="rtl"]{
+  .ribbon-3{
+    &.top-right span {
+      @apply after:rounded-[0_50px_0_0];
+    }
+    &.top-left {
+      @apply rounded-tr-[10px] rounded-tl-none #{!important};
+    }
+    &.top-right {
+      @apply rounded-tl-[10px] rounded-tr-none #{!important};
+    }
+  }
+}
+.ribbon-3 {
+  @apply absolute text-white -top-2 after:absolute after:content-[""] after:w-0 after:h-0 after:z-[6] after:border-l-[16px] after:border-r-[17px] after:border-x-transparent after:border-solid;
+  &.top-left {
+    @apply rounded-tl-[10px] start-2.5;
+  }
+  &.top-left span:after {
+    @apply end-[-7px] rounded-[0_50px_0_0];
+  }
+  &.top-right {
+    @apply rounded-tr-[10px] end-2.5;
+  }
+  &.top-right span:after {
+    @apply start-[-7px] rounded-[50px_0_0_0];
+  }
+  span {
+    @apply relative block text-center text-[13px] leading-none z-[6] w-[33px] p-2.5 after:absolute after:content-[""] after:h-[7px] after:w-[7px] after:top-0;
+  }
+  &.ribbon-success {
+    @apply bg-success after:border-t-success after:border-t-[10px] after:border-solid;
+    span:after {
+      @apply bg-[#0d9b80];
+    }
+  }
+  &.ribbon-primary {
+    @apply bg-primary after:border-t-primary after:border-t-[10px] after:border-solid;
+    span:after {
+      @apply bg-primary;
+    }
+  }
+  &.ribbon-secondary {
+    @apply bg-secondary after:border-t-secondary after:border-t-[10px] after:border-solid;
+    span:after {
+      @apply bg-[#a017d1];
+    }
+  }
+  &.ribbon-warning {
+    @apply bg-warning after:border-t-warning after:border-t-[10px] after:border-solid;
+    span:after {
+      @apply bg-[#d98415];
+    }
+  }
+  &.ribbon-info {
+    @apply bg-info after:border-t-info after:border-t-[10px] after:border-solid;
+    span:after {
+      @apply bg-[#148fc7];
+    }
+  }
+  &.ribbon-danger {
+    @apply bg-danger after:border-t-danger after:border-t-[10px] after:border-solid;
+    span:after {
+      @apply bg-[#d31236];
+    }
+  }
+}
+
+
+[dir="rtl"]{
+  .ribbon-3 {
+    @apply absolute text-white -top-2 after:absolute after:content-[""] after:w-0 after:h-0 after:z-[6] after:border-r-[16px] after:border-l-[17px] after:border-x-transparent after:border-solid;
+  }
+}
+/* ribbon 3 */
+
+/* ribbon 4 */
+.ribbon-4 {
+  @apply absolute text-white w-[30px] shadow-[0px_4px_16px_rgba(0,0,0,0.1)] top-0 after:absolute after:content-[""] after:w-0 after:h-0 after:z-[6] after:border-b-8 after:border-b-transparent after:border-solid;
+  span {
+    @apply relative block text-center text-xs leading-none z-[6] px-0.5 py-3;
+  }
+  &.top-left {
+    @apply start-2.5 after:start-0;
+  }
+  &.top-right {
+    @apply end-2.5 after:end-0;
+  }
+  &.ribbon-primary span {
+    @apply bg-primary;
+  }
+  &.ribbon-primary:after {
+    @apply border-x-[15px] border-x-primary border-solid;
+  }
+  &.ribbon-secondary span {
+    @apply bg-secondary;
+  }
+  &.ribbon-secondary:after {
+    @apply border-x-[15px] border-x-secondary border-solid;
+  }
+  &.ribbon-warning span {
+    @apply bg-warning;
+  }
+  &.ribbon-warning:after {
+    @apply border-x-[15px] border-x-warning border-solid;
+  }
+  &.ribbon-info span {
+    @apply bg-info;
+  }
+  &.ribbon-info:after {
+    @apply border-x-[15px] border-x-info border-solid;
+  }
+  &.ribbon-success span {
+    @apply bg-success;
+  }
+  &.ribbon-success:after {
+    @apply border-x-[15px] border-x-success border-solid;
+  }
+  &.ribbon-danger span {
+    @apply bg-danger;
+  }
+  &.ribbon-danger:after {
+    @apply border-x-[15px] border-x-danger border-solid;
+  }
+}
+
+/* ribbon 4 */
+
+/* ribbon 5 */
+.ribbon-5 {
+  @apply absolute w-[90px] h-[90px] text-white text-xs font-semibold flex items-end justify-center shadow-[1px_1px_16px_rgba(0,0,0,0.2)] p-[5px];
+  &.ribbon-primary {
+    @apply bg-primary;
+  }
+  &.ribbon-secondary {
+    @apply bg-secondary;
+  }
+  &.ribbon-warning {
+    @apply bg-warning;
+  }
+  &.ribbon-info {
+    @apply bg-info;
+  }
+  &.ribbon-success {
+    @apply bg-success;
+  }
+  &.ribbon-danger {
+    @apply bg-danger;
+  }
+  &.ribbon-dark {
+    @apply bg-dark;
+  }
+  &.ribbon-orange {
+    @apply bg-orangemain;
+  }
+  &.top-left {
+    @apply top-[-2.8125rem] start-[-2.8125rem] rotate-[315deg];
+  }
+  &.top-right {
+    @apply top-[-2.8125rem] end-[-2.8125rem] rotate-45;
+  }
+  &.bottom-left {
+    @apply bottom-[-2.8125rem] start-[-2.8125rem] rotate-[225deg];
+  }
+  &.bottom-right {
+    @apply bottom-[-2.8125rem] end-[-2.8125rem] rotate-[135deg];
+  }
+}
+
+[dir="rtl"]{
+  .ribbon-5{
+    &.top-left {
+      @apply rotate-[-315deg];
+    }
+    &.top-right {
+      @apply -rotate-45;
+    }
+    &.bottom-left {
+      @apply rotate-[-225deg];
+    }
+    &.bottom-right {
+      @apply rotate-[-135deg];
+    }
+  }
+}
+
+/* ribbon 5 */
+
+/* ribbon-6 */
+.ribbon-6 {
+  @apply text-white absolute z-[6] text-[13px] shadow-[1px_1px_16px_rgba(0,0,0,0.2)] px-2 py-0.5 top-2.5;
+  &.ribbon-primary {
+    @apply bg-primary;
+  }
+  &.ribbon-primary.ribbon-left:after {
+    @apply ltr:border-l-[12px] ltr:border-l-primary rtl:border-r-[12px] rtl:border-r-primary border-solid;
+  }
+  &.ribbon-primary.ribbon-right:after {
+    @apply ltr:border-r-[12px] ltr:border-r-primary rtl:border-l-[12px] rtl:border-l-primary border-solid;
+  }
+  &.ribbon-secondary {
+    @apply bg-secondary;
+  }
+  &.ribbon-secondary.ribbon-left:after {
+    @apply ltr:border-l-[12px] ltr:border-l-secondary rtl:border-r-[12px] rtl:border-r-secondary border-solid;
+  }
+  &.ribbon-secondary.ribbon-right:after {
+    @apply ltr:border-r-[12px] ltr:border-r-secondary rtl:border-l-[12px] rtl:border-l-secondary border-solid;
+  }
+  &.ribbon-warning {
+    @apply bg-warning;
+  }
+  &.ribbon-warning.ribbon-left:after {
+    @apply ltr:border-l-[12px] ltr:border-l-warning rtl:border-r-[12px] rtl:border-r-warning border-solid;
+  }
+  &.ribbon-warning.ribbon-right:after {
+    @apply ltr:border-r-[12px] ltr:border-r-warning rtl:border-l-[12px] rtl:border-l-warning border-solid;
+  }
+  &.ribbon-info {
+    @apply bg-info;
+  }
+  &.ribbon-info.ribbon-left:after {
+    @apply border-l-[12px] border-l-info border-solid;
+  }
+  &.ribbon-info.ribbon-right:after {
+    @apply border-r-[12px] border-r-info border-solid;
+  }
+  &.ribbon-success {
+    @apply bg-success;
+  }
+  &.ribbon-success.ribbon-left:after {
+    @apply border-l-[12px] border-l-success border-solid;
+  }
+  &.ribbon-success.ribbon-right:after {
+    @apply border-r-[12px] border-r-success border-solid;
+  }
+  &.ribbon-danger {
+    @apply bg-danger;
+  }
+  &.ribbon-danger.ribbon-left:after {
+    @apply border-l-[12px] border-l-danger border-solid;
+  }
+  &.ribbon-danger.ribbon-right:after {
+    @apply border-r-[12px] border-r-danger border-solid;
+  }
+  &.ribbon-dark {
+    @apply bg-dark;
+  }
+  &.ribbon-dark.ribbon-left:after {
+    @apply border-l-[12px] border-l-dark border-solid;
+  }
+  &.ribbon-dark.ribbon-right:after {
+    @apply border-r-[12px] border-r-dark border-solid;
+  }
+  &.ribbon-orange {
+    @apply bg-orangemain;
+  }
+  &.ribbon-orange.ribbon-left:after {
+    @apply border-l-[12px] border-l-orangemain border-solid;
+  }
+  &.ribbon-orange.ribbon-right:after {
+    @apply border-r-[12px] border-r-orangemain border-solid;
+  }
+  &.ribbon-left {
+    @apply start-0 after:content-[""] after:absolute after:w-0 after:border-t-[12px] after:border-b-[11px] after:border-y-transparent after:border-solid after:-end-3 after:inset-y-0;
+  }
+  &.ribbon-right {
+    @apply end-0 after:content-[""] after:absolute after:w-0 after:border-t-[11px] after:border-b-[12px] after:border-y-transparent after:border-solid after:-start-3 after:inset-y-0;
+  }
+}
+
+/* ribbon-6 */
+/* End:: ribbons */
