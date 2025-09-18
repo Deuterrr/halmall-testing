@@ -1,5 +1,6 @@
 <?php
 
+use App\Helpers\EncrpytionHelper;
 use Illuminate\Support\Facades\Route;
 
 
@@ -20,6 +21,21 @@ use App\Http\Controllers\WidgetsController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Controller;
 
+Route::get("/check", function() {
+
+    $json = [
+        "t" => "3C0MHN1ID"
+    ];
+
+    $token = EncrpytionHelper::encrypt(
+        $json,
+        "hniid",
+        "3C0MHN1ID",
+    );
+
+    dd($token);
+
+});
 // Route::get('/', function () {
 //     return view('welcome');
 // });
